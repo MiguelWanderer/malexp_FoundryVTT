@@ -329,7 +329,7 @@
         "traits": {
           "list": [
             {
-              "key": "two-handed"
+              "key": "twoHanded"
             }
           ]
         },
@@ -409,7 +409,8 @@
               "key": "penetrating"
             },
             {
-              "key": "rapid_fire"
+              "key": "rapidFire",
+              "value": "3"
             }
           ]
         },

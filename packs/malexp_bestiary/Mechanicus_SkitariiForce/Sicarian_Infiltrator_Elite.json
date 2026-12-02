@@ -195,7 +195,7 @@
     "autoCalc": {
       "wounds": false,
       "criticals": false,
-      "initiative": false
+      "initiative": true
     }
   },
   "prototypeToken": {

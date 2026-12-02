@@ -195,7 +195,7 @@
     "autoCalc": {
       "wounds": false,
       "criticals": false,
-      "initiative": false
+      "initiative": true
     }
   },
   "prototypeToken": {
@@ -450,7 +450,13 @@
         "traits": {
           "list": [
             {
+              "key": "loud"
+            },
+            {
               "key": "luminagen"
+            },
+            {
+              "key": "spread"
             }
           ]
         },

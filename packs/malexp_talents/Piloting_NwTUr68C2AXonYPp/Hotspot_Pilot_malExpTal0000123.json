@@ -35,7 +35,72 @@
       "value": 0
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Hotspot Pilot",
+      "img": "modules/impmal-core/assets/icons/generic.webp",
+      "_id": "malExpTal0000123Effect",
+      "type": "base",
+      "system": {
+        "transferData": {
+          "type": "document",
+          "originalType": "document",
+          "documentType": "Actor"
+        },
+        "itemTargetData": {
+          "ids": [],
+          "allItems": false
+        },
+        "scriptData": [
+          {
+            "label": "Hotspot Pilot: suffer Fatigued to alter SL",
+            "trigger": "rollSkillTest",
+            "script": "const skill = args.data?.skill; const specialisation = String(args.data?.specialisation || '').toLowerCase(); const applies = skill === 'piloting' || (skill === 'athletics' && specialisation === 'riding'); const outcome = args.result?.outcome; if (!applies || !['success', 'failure'].includes(outcome)) return; const agilityBonus = Number(args.actor.system.characteristics.ag.bonus); const amount = Math.floor(agilityBonus / 2); const sl = Number(args.result.SL); if (!Number.isFinite(amount) || amount < 1 || !Number.isFinite(sl)) return; const adjustedSL = outcome === 'success' ? sl + amount : Math.min(-1, sl + amount); if (adjustedSL === sl) return; const useTalent = await foundry.applications.api.DialogV2.confirm({window: {title: 'Hotspot Pilot'}, content: '<p>Suffer Fatigued (Minor) to change this test from ' + sl + ' SL to ' + adjustedSL + ' SL?</p>'}); if (!useTalent) return; await args.actor.toggleStatusEffect('fatigued', {active: true}); args.result.SL = adjustedSL >= 0 ? Math.max(1, adjustedSL) : adjustedSL; args.result.outcome = adjustedSL >= 0 ? 'success' : 'failure'; args.result.outcomeDescription = args.result.formatOutcomeDescription();",
+            "options": {
+              "targeter": false,
+              "defending": false,
+              "hideScript": "",
+              "activateScript": "",
+              "submissionScript": "",
+              "deleteEffect": false
+            },
+            "async": true
+          }
+        ],
+        "zone": {
+          "type": "zone",
+          "traits": {},
+          "skipImmediateOnPlacement": false
+        },
+        "sourceData": {
+          "test": {}
+        },
+        "computed": false
+      },
+      "changes": [],
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "impmal": {
+          "manualEffectKeys": false
+        }
+      },
+      "_key": "!items.effects!malExpTal0000123.malExpTal0000123Effect"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

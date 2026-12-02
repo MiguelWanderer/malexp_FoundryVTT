@@ -1,0 +1,164 @@
+{
+  "name": "Shield of Contempt",
+  "type": "talent",
+  "_id": "malExpTal0000065",
+  "img": "modules/impmal-core/assets/icons/generic.webp",
+  "system": {
+    "notes": {
+      "player": "<p><span style=\"font-family: Arial\">When gaining Corruption, spend a Fate Point to gain 0 instead</span></p><hr><p><span style=\"font-family: Arial\"><em>Whenever you gain any amount of Corruption Points, you may spend a Fate Point to gain 0 instead.</em></span></p>",
+      "gm": "Talent Category: Defense"
+    },
+    "requirement": {
+      "value": "3 Advances in Discipline, Armor of Contempt Talent",
+      "script": "return this.actor.system.skills.discipline.advances >= 3 && this.actor.itemTypes[\"talent\"].find(i => i.name == \"Armor of Contempt\")"
+    },
+    "test": {
+      "difficulty": "challenging",
+      "characteristic": "",
+      "skill": {
+        "key": "",
+        "specialisation": ""
+      },
+      "self": false
+    },
+    "taken": 1,
+    "xp": 100,
+    "xpCost": 100,
+    "effectOptions": {
+      "list": []
+    },
+    "effectTakenRequirement": {},
+    "effectRepeatable": {},
+    "effectChoices": {},
+    "slots": {
+      "list": [],
+      "value": 0
+    }
+  },
+  "effects": [
+    {
+      "name": "Shield of Contempt",
+      "img": "modules/impmal-core/assets/icons/generic.webp",
+      "_id": "malExpTal0000065Effect",
+      "type": "base",
+      "system": {
+        "transferData": {
+          "type": "document",
+          "originalType": "document",
+          "documentType": "Actor",
+          "avoidTest": {
+            "value": "none",
+            "opposed": false,
+            "prevention": true,
+            "reversed": false,
+            "skill": {}
+          },
+          "testIndependent": false,
+          "equipTransfer": false,
+          "selfOnly": false,
+          "prompt": false,
+          "area": {
+            "templateData": {
+              "borderColor": null,
+              "fillColor": null,
+              "texture": null
+            },
+            "keep": false,
+            "aura": {
+              "transferred": false,
+              "render": false
+            },
+            "duration": "sustained"
+          },
+          "zone": {
+            "type": "zone",
+            "transferred": false,
+            "traits": {
+              "barrier": false,
+              "difficult": false,
+              "warpTouched": false
+            },
+            "skipImmediateOnPlacement": false,
+            "keep": false
+          }
+        },
+        "itemTargetData": {
+          "ids": [],
+          "allItems": false
+        },
+        "scriptData": [
+          {
+            "label": "Shield of Contempt: spend Fate to prevent Corruption",
+            "trigger": "rollSkillTest",
+            "script": "let context = args.context;\nif (!context) return;\nif (context.shieldOfContemptUsed) {\n    context.corruption = 0;\n    return;\n}\nif (!context.corruption) return;\nlet corruption = Number.isNumeric(context.corruption)\n    ? Number(context.corruption)\n    : game.config.impmal.corruptionValues[context.corruption];\nif (!Number.isFinite(corruption) || corruption <= 0) return;\nlet sl = Math.max(Number(args.result?.SL) || 0, 0);\nlet gained = Math.max(0, corruption - Math.min(corruption, sl));\nif (gained <= 0 || Number(args.actor.system.fate?.value) < 1) return;\nlet spendFate = await foundry.applications.api.DialogV2.confirm({\n    window: {title: 'Shield of Contempt'},\n    content: '<p>You would gain ' + gained + ' Corruption Point(s). Spend 1 Fate Point to gain none instead?</p>'\n});\nif (!spendFate) return;\nlet fate = Number(args.actor.system.fate.value);\nif (!Number.isFinite(fate) || fate < 1) return;\nlet baseCorruption = Number.isFinite(Number(context.baseCorruption))\n    ? Number(context.baseCorruption)\n    : Number(args.actor.system.corruption.value);\nif (!Number.isFinite(baseCorruption)) return;\nawait args.actor.update({\n    'system.fate.value': fate - 1,\n    'system.corruption.value': baseCorruption\n});\ncontext.baseCorruption = baseCorruption;\ncontext.shieldOfContemptUsed = true;\ncontext.corruption = 0;",
+            "options": {
+              "targeter": false,
+              "defending": false,
+              "hideScript": "",
+              "activateScript": "",
+              "submissionScript": "",
+              "deleteEffect": false
+            },
+            "async": true
+          }
+        ],
+        "zone": {
+          "type": "zone",
+          "traits": {},
+          "skipImmediateOnPlacement": false
+        },
+        "sourceData": {
+          "test": {}
+        },
+        "computed": false
+      },
+      "changes": [],
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "impmal": {
+          "manualEffectKeys": false
+        }
+      },
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "13.350",
+        "systemId": "impmal",
+        "systemVersion": "3.2.0"
+      },
+      "_key": "!items.effects!malExpTal0000065.malExpTal0000065Effect"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "13.345",
+    "systemId": "impmal",
+    "systemVersion": "3.1.0"
+  },
+  "folder": "IMaDjPD6aLPSJzbx",
+  "ownership": {
+    "default": 0,
+    "bfVhf0cfdU0mWsuU": 3
+  },
+  "sort": 1800000,
+  "_key": "!items!malExpTal0000065"
+}

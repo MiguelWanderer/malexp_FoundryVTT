@@ -35,7 +35,72 @@
       "value": 0
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Armor-Monger",
+      "img": "modules/impmal-core/assets/icons/generic.webp",
+      "_id": "malExpTal0000153Effect",
+      "type": "base",
+      "system": {
+        "transferData": {
+          "type": "document",
+          "originalType": "document",
+          "documentType": "Actor"
+        },
+        "itemTargetData": {
+          "ids": [],
+          "allItems": false
+        },
+        "scriptData": [
+          {
+            "label": "Armor-Monger: add assigned AP when wearing armor",
+            "trigger": "preTakeDamage",
+            "script": "const location = args.locationData?.key; const allocation = args.actor.getFlag('malexp', 'armorMongerAllocation') || {}; const assigned = Number(allocation[location]) || 0; const intelligenceBonus = Math.max(0, Number(args.actor.system.characteristics.int.bonus) || 0); const total = Object.values(allocation).reduce((sum, value) => sum + Math.max(0, Number(value) || 0), 0); const amount = Math.min(assigned, Math.max(0, intelligenceBonus - (total - assigned))); const wearingArmor = args.locationData?.items?.some(item => item.type === 'protection' && item.system?.isEquipped && item.system.locations?.list?.includes(location)); if (amount > 0 && wearingArmor) args.modifiers.push({value: -amount, label: 'Armor-Monger', armour: true});",
+            "options": {
+              "targeter": false,
+              "defending": false,
+              "hideScript": "",
+              "activateScript": "",
+              "submissionScript": "",
+              "deleteEffect": false
+            },
+            "async": false
+          }
+        ],
+        "zone": {
+          "type": "zone",
+          "traits": {},
+          "skipImmediateOnPlacement": false
+        },
+        "sourceData": {
+          "test": {}
+        },
+        "computed": false
+      },
+      "changes": [],
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "impmal": {
+          "manualEffectKeys": false
+        }
+      },
+      "_key": "!items.effects!malExpTal0000153.malExpTal0000153Effect"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

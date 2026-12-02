@@ -35,7 +35,86 @@
       "value": 0
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Push the Limit",
+      "img": "modules/impmal-core/assets/icons/generic.webp",
+      "_id": "malExpTal0000125Effect",
+      "type": "base",
+      "system": {
+        "transferData": {
+          "type": "document",
+          "originalType": "document",
+          "documentType": "Actor"
+        },
+        "itemTargetData": {
+          "ids": [],
+          "allItems": false
+        },
+        "scriptData": [
+          {
+            "label": "Push the Limit: +2 SL and risk a critical",
+            "trigger": "dialog",
+            "script": "const skill = args.data?.skill; const specialisation = String(args.data?.specialisation || '').toLowerCase(); const applies = skill === 'piloting' || (skill === 'athletics' && specialisation === 'riding'); const combat = game.combat; if (!applies || !combat?.started) return; const roundKey = combat.id + ':' + combat.round; if (args.actor.getFlag('malexp', 'pushTheLimitRound') === roundKey) return; const useTalent = await foundry.applications.api.DialogV2.confirm({window: {title: 'Push the Limit'}, content: '<p>Add +2 SL to this Piloting or Riding Test? If it fails or rolls an unmodified 100, roll 1d5 on the Vehicle or Legs Critical Hit Table.</p>'}); if (!useTalent) return; await args.actor.setFlag('malexp', 'pushTheLimitRound', roundKey); args.fields.SL += 2; args.context ??= {}; args.context.pushTheLimitUsed = true;",
+            "options": {
+              "targeter": false,
+              "defending": false,
+              "hideScript": "",
+              "activateScript": "",
+              "submissionScript": "",
+              "deleteEffect": false
+            },
+            "async": true
+          },
+          {
+            "label": "Push the Limit: roll the critical die",
+            "trigger": "rollSkillTest",
+            "script": "if (!args.context?.pushTheLimitUsed || (args.result?.outcome !== 'failure' && Number(args.result?.roll) !== 100)) return; const skill = args.data?.skill; const specialisation = String(args.data?.specialisation || '').toLowerCase(); const tableName = skill === 'athletics' && specialisation === 'riding' ? 'Legs Critical Hit Table' : 'Vehicle Critical Hit Table'; const roll = await new Roll('1d5').roll(); const chatData = {flavor: 'Push the Limit: ' + roll.total + ' - apply this result on the ' + tableName + '.', speaker: ChatMessage.getSpeaker({actor: args.actor})}; ChatMessage.applyRollMode(chatData, game.settings.get('core', 'rollMode')); await roll.toMessage(chatData); ui.notifications.warn('Push the Limit: apply the rolled result on the ' + tableName + ' manually.');",
+            "options": {
+              "targeter": false,
+              "defending": false,
+              "hideScript": "",
+              "activateScript": "",
+              "submissionScript": "",
+              "deleteEffect": false
+            },
+            "async": true
+          }
+        ],
+        "zone": {
+          "type": "zone",
+          "traits": {},
+          "skipImmediateOnPlacement": false
+        },
+        "sourceData": {
+          "test": {}
+        },
+        "computed": false
+      },
+      "changes": [],
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "impmal": {
+          "manualEffectKeys": false
+        }
+      },
+      "_key": "!items.effects!malExpTal0000125.malExpTal0000125Effect"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

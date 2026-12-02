@@ -332,10 +332,15 @@
               "key": "close"
             },
             {
+              "key": "heavy",
+              "value": "4"
+            },
+            {
               "key": "loud"
             },
             {
-              "key": "penetrating"
+              "key": "penetrating",
+              "value": "2"
             }
           ]
         },
@@ -415,7 +420,8 @@
               "key": "unstable"
             },
             {
-              "key": "inflict"
+              "key": "inflict",
+              "value": "ablaze"
             }
           ]
         },
@@ -486,7 +492,7 @@
         "traits": {
           "list": [
             {
-              "key": "two-handed"
+              "key": "twoHanded"
             }
           ]
         },

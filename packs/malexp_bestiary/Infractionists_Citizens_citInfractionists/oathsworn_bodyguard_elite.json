@@ -338,7 +338,8 @@
               "key": "penetrating"
             },
             {
-              "key": "rapid_fire"
+              "key": "rapidFire",
+              "value": "3"
             }
           ]
         },

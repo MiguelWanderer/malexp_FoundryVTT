@@ -195,7 +195,7 @@
     "autoCalc": {
       "wounds": false,
       "criticals": false,
-      "initiative": false
+      "initiative": true
     }
   },
   "prototypeToken": {
@@ -580,6 +580,9 @@
             },
             {
               "key": "loud"
+            },
+            {
+              "key": "luminagen"
             },
             {
               "key": "twoHanded"

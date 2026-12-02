@@ -277,7 +277,7 @@
               "key": "reliable"
             },
             {
-              "key": "two-handed"
+              "key": "twoHanded"
             }
           ]
         },
@@ -357,10 +357,11 @@
               "key": "reliable"
             },
             {
-              "key": "two-handed"
+              "key": "twoHanded"
             },
             {
-              "key": "penetrating"
+              "key": "penetrating",
+              "value": "1"
             }
           ]
         },
@@ -434,16 +435,14 @@
               "key": "loud"
             },
             {
-              "key": "two-handed"
+              "key": "twoHanded"
             },
             {
               "key": "spread"
             },
             {
-              "key": "inflict"
-            },
-            {
-              "key": "prone"
+              "key": "inflict",
+              "value": "prone"
             }
           ]
         },
@@ -517,7 +516,7 @@
               "key": "loud"
             },
             {
-              "key": "two-handed"
+              "key": "twoHanded"
             }
           ]
         },
@@ -591,10 +590,11 @@
               "key": "loud"
             },
             {
-              "key": "two-handed"
+              "key": "twoHanded"
             },
             {
-              "key": "rapid_fire"
+              "key": "rapidFire",
+              "value": "3"
             }
           ]
         },

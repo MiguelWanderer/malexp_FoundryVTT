@@ -1,0 +1,55 @@
+{
+  "name": "Bastion of Hatred",
+  "type": "talent",
+  "_id": "malExpTal0000052",
+  "img": "modules/impmal-core/assets/icons/generic.webp",
+  "system": {
+    "notes": {
+      "player": "<p><span style=\"font-family: Arial\">Gain one additional Deny the Witch reaction per Round</span></p><hr><p><span style=\"font-family: Arial\"><em>You may make one additional Deny the Witch attempt reaction per Round. This reaction can only be used to Deny the Witch, and you may only Deny the Witch against one attack.</em></span></p>",
+      "gm": "Talent Category: Defense"
+    },
+    "requirement": {
+      "value": "2 Advances in Discipline, Aegis of the Emperor Talent",
+      "script": "return this.actor.system.skills.discipline.advances >= 2 && this.actor.itemTypes[\"talent\"].find(i => i.name == \"Aegis of the Emperor\")"
+    },
+    "test": {
+      "difficulty": "challenging",
+      "characteristic": "",
+      "skill": {
+        "key": "",
+        "specialisation": ""
+      },
+      "self": false
+    },
+    "taken": 1,
+    "xp": 100,
+    "xpCost": 100,
+    "effectOptions": {
+      "list": []
+    },
+    "effectTakenRequirement": {},
+    "effectRepeatable": {},
+    "effectChoices": {},
+    "slots": {
+      "list": [],
+      "value": 0
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "13.345",
+    "systemId": "impmal",
+    "systemVersion": "3.1.0"
+  },
+  "folder": "IMaDjPD6aLPSJzbx",
+  "ownership": {
+    "default": 0,
+    "bfVhf0cfdU0mWsuU": 3
+  },
+  "sort": 1750000,
+  "_key": "!items!malExpTal0000052"
+}

@@ -332,10 +332,15 @@
               "key": "close"
             },
             {
+              "key": "heavy",
+              "value": "4"
+            },
+            {
               "key": "loud"
             },
             {
-              "key": "penetrating"
+              "key": "penetrating",
+              "value": "2"
             }
           ]
         },

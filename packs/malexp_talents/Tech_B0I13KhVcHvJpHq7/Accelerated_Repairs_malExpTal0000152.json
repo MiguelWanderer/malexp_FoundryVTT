@@ -35,7 +35,72 @@
       "value": 0
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Accelerated Repairs",
+      "img": "modules/impmal-core/assets/icons/generic.webp",
+      "_id": "malExpTal0000152Effect",
+      "type": "base",
+      "system": {
+        "transferData": {
+          "type": "document",
+          "originalType": "document",
+          "documentType": "Actor"
+        },
+        "itemTargetData": {
+          "ids": [],
+          "allItems": false
+        },
+        "scriptData": [
+          {
+            "label": "Accelerated Repairs: improve Rush Job penalty",
+            "trigger": "dialog",
+            "script": "const spec = String(args.data?.specialisation ?? args.context?.specialisation?.name ?? args.skillItem?.name ?? '').toLowerCase(); if (!args.context?.acceleratedRepairsRush || args.data?.skill !== 'tech' || spec !== 'engineering') return; args.fields.modifier = (Number(args.fields.modifier) || 0) + 20;",
+            "options": {
+              "targeter": false,
+              "defending": false,
+              "hideScript": "",
+              "activateScript": "",
+              "submissionScript": "",
+              "deleteEffect": false
+            },
+            "async": false
+          }
+        ],
+        "zone": {
+          "type": "zone",
+          "traits": {},
+          "skipImmediateOnPlacement": false
+        },
+        "sourceData": {
+          "test": {}
+        },
+        "computed": false
+      },
+      "changes": [],
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "impmal": {
+          "manualEffectKeys": false
+        }
+      },
+      "_key": "!items.effects!malExpTal0000152.malExpTal0000152Effect"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

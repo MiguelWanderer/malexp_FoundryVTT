@@ -1,0 +1,55 @@
+{
+  "name": "Aegis of Contempt",
+  "type": "talent",
+  "_id": "malExpTal0000050",
+  "img": "modules/impmal-core/assets/icons/generic.webp",
+  "system": {
+    "notes": {
+      "player": "<p><span style=\"font-family: Arial\">Allies within Medium Range reduce Corruption gained by 1 and may spend a Fate Point to gain none</span></p><hr><p><span style=\"font-family: Arial\"><em>Whenever an ally within Medium Range gains Corruption Points, reduce the amount gained by 1, to a minimum of 0. In addition, any ally within Medium Range may spend a Fate Point to gain 0 Corruption instead. These effects do not stack when multiple characters with this Talent are within range.</em></span></p>",
+      "gm": "Talent Category: Defense"
+    },
+    "requirement": {
+      "value": "3 Advances in Discipline, 1 Advance in Discipline (Psychic), Shield of Contempt Talent",
+      "script": "return this.actor.system.skills.discipline.advances >= 3 && (this.actor.itemTypes[\"specialisation\"].find(i => i.name == \"Psychic\" && i.system.skill == \"discipline\")?.system?.advances >= 1) && this.actor.itemTypes[\"talent\"].find(i => i.name == \"Shield of Contempt\")"
+    },
+    "test": {
+      "difficulty": "challenging",
+      "characteristic": "",
+      "skill": {
+        "key": "",
+        "specialisation": ""
+      },
+      "self": false
+    },
+    "taken": 1,
+    "xp": 100,
+    "xpCost": 100,
+    "effectOptions": {
+      "list": []
+    },
+    "effectTakenRequirement": {},
+    "effectRepeatable": {},
+    "effectChoices": {},
+    "slots": {
+      "list": [],
+      "value": 0
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "13.345",
+    "systemId": "impmal",
+    "systemVersion": "3.1.0"
+  },
+  "folder": "IMaDjPD6aLPSJzbx",
+  "ownership": {
+    "default": 0,
+    "bfVhf0cfdU0mWsuU": 3
+  },
+  "sort": 1700000,
+  "_key": "!items!malExpTal0000050"
+}

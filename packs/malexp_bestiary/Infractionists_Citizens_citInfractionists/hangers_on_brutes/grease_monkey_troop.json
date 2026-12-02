@@ -415,7 +415,8 @@
               "key": "flamer"
             },
             {
-              "key": "inflict"
+              "key": "inflict",
+              "value": "ablaze"
             }
           ]
         },

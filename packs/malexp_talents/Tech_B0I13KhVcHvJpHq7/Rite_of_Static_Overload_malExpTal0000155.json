@@ -35,7 +35,86 @@
       "value": 0
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Rite of Static Overload",
+      "img": "modules/impmal-core/assets/icons/generic.webp",
+      "_id": "malExpTal0000155Effect",
+      "type": "base",
+      "system": {
+        "transferData": {
+          "type": "document",
+          "originalType": "document",
+          "documentType": "Actor"
+        },
+        "itemTargetData": {
+          "ids": [],
+          "allItems": false
+        },
+        "scriptData": [
+          {
+            "label": "Rite of Static Overload: activate and shut down cybernetic limb",
+            "trigger": "rollSkillTest",
+            "script": "const spec = String(args.data?.specialisation ?? '').toLowerCase(); if (args.data?.skill !== 'tech' || spec !== 'augmetics') return; const active = {...(args.actor.getFlag('malexp', 'staticOverloadActive') || {})}; const shutdown = {...(args.actor.getFlag('malexp', 'staticOverloadShutdown') || {})}; const limbId = args.context?.riteOfStaticOverloadLimbId; const limbName = args.context?.riteOfStaticOverloadLimbName || 'Cybernetic limb'; const repairId = args.context?.riteOfStaticOverloadRepairLimbId; if (limbId && args.result?.outcome === 'success') { const intelligenceBonus = Math.max(0, Number(args.actor.system.characteristics.int.bonus) || 0); const combat = game.combat; if (!combat?.started || intelligenceBonus <= 0) { shutdown[limbId] = {limbName}; await args.actor.setFlag('malexp', 'staticOverloadShutdown', shutdown); return; } active[limbId] = {combatId: combat.id, expiresRound: combat.round + intelligenceBonus, limbName}; await args.actor.setFlag('malexp', 'staticOverloadActive', active); } else if (limbId && Number(args.result?.SL) <= -4) { shutdown[limbId] = {limbName}; await args.actor.setFlag('malexp', 'staticOverloadShutdown', shutdown); } if (repairId && args.result?.outcome === 'success') { delete shutdown[repairId]; if (Object.keys(shutdown).length) await args.actor.setFlag('malexp', 'staticOverloadShutdown', shutdown); else await args.actor.unsetFlag('malexp', 'staticOverloadShutdown'); }",
+            "options": {
+              "targeter": false,
+              "defending": false,
+              "hideScript": "",
+              "activateScript": "",
+              "submissionScript": "",
+              "deleteEffect": false
+            },
+            "async": true
+          },
+          {
+            "label": "Rite of Static Overload: inflict Stunned with a linked cybernetic attack",
+            "trigger": "preApplyDamage",
+            "script": "const attack = args.opposed?.attackerTest; const limbId = attack?.item?.system?.isSlotted?.id; const state = limbId && attack?.actor?.getFlag('malexp', 'staticOverloadActive')?.[limbId]; if (!state || state.combatId !== game.combat?.id || !args.actor?.toggleStatusEffect) return; await args.actor.toggleStatusEffect('stunned', {active: true});",
+            "options": {
+              "targeter": false,
+              "defending": false,
+              "hideScript": "",
+              "activateScript": "",
+              "submissionScript": "",
+              "deleteEffect": false
+            },
+            "async": true
+          }
+        ],
+        "zone": {
+          "type": "zone",
+          "traits": {},
+          "skipImmediateOnPlacement": false
+        },
+        "sourceData": {
+          "test": {}
+        },
+        "computed": false
+      },
+      "changes": [],
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "impmal": {
+          "manualEffectKeys": false
+        }
+      },
+      "_key": "!items.effects!malExpTal0000155.malExpTal0000155Effect"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

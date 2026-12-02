@@ -406,7 +406,8 @@
               "key": "loud"
             },
             {
-              "key": "inflict"
+              "key": "inflict",
+              "value": "stunned"
             }
           ]
         },

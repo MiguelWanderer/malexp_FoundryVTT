@@ -332,7 +332,8 @@
               "key": "close"
             },
             {
-              "key": "rapid_fire"
+              "key": "rapidFire",
+              "value": "3"
             }
           ]
         },
@@ -406,7 +407,7 @@
               "key": "loud"
             },
             {
-              "key": "two-handed"
+              "key": "twoHanded"
             }
           ]
         },

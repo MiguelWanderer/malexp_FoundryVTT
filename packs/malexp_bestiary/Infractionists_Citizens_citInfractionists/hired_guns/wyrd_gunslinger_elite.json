@@ -521,7 +521,8 @@
               "key": "loud"
             },
             {
-              "key": "penetrating"
+              "key": "penetrating",
+              "value": "4"
             },
             {
               "key": "spread"

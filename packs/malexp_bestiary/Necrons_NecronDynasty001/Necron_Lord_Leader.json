@@ -195,7 +195,7 @@
     "autoCalc": {
       "wounds": false,
       "criticals": false,
-      "initiative": false
+      "initiative": true
     }
   },
   "prototypeToken": {
@@ -651,6 +651,10 @@
             {
               "key": "penetrating",
               "value": "6"
+            },
+            {
+              "key": "supercharge",
+              "value": "3"
             },
             {
               "key": "twoHanded"

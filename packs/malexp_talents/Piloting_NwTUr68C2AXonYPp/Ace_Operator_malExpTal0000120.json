@@ -35,7 +35,72 @@
       "value": 0
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Ace Operator",
+      "img": "modules/impmal-core/assets/icons/generic.webp",
+      "_id": "malExpTal0000120Effect",
+      "type": "base",
+      "system": {
+        "transferData": {
+          "type": "document",
+          "originalType": "document",
+          "documentType": "Actor"
+        },
+        "itemTargetData": {
+          "ids": [],
+          "allItems": false
+        },
+        "scriptData": [
+          {
+            "label": "Ace Operator: spend Fate to reduce failed SL",
+            "trigger": "rollSkillTest",
+            "script": "const skill = args.data?.skill; const specialisation = String(args.data?.specialisation || '').toLowerCase(); const applies = skill === 'piloting' || (skill === 'athletics' && specialisation === 'riding'); if (!applies || args.result?.outcome !== 'failure') return; const failedSL = Number(args.result.SL); if (!Number.isFinite(failedSL) || failedSL >= 0) return; const usesIntelligence = skill === 'piloting' && specialisation.includes('voidship'); const characteristic = args.actor.system.characteristics[usesIntelligence ? 'int' : 'ag']; const bonus = Number(characteristic?.bonus); const fate = Number(args.actor.system.fate?.value); if (!Number.isFinite(bonus) || bonus < 1 || !Number.isFinite(fate) || fate < 1) return; const characteristicName = usesIntelligence ? 'Intelligence' : 'Agility'; const spend = await foundry.applications.api.DialogV2.confirm({window: {title: 'Ace Operator'}, content: '<p>Spend 1 Fate Point to reduce this failure by ' + bonus + ' Success Level(s) using ' + characteristicName + ' Bonus?</p>'}); if (!spend) return; const currentFate = Number(args.actor.system.fate?.value); if (!Number.isFinite(currentFate) || currentFate < 1) return; await args.actor.update({'system.fate.value': currentFate - 1}); const adjustedSL = failedSL + bonus; args.result.SL = adjustedSL === 0 ? 1 : adjustedSL; if (adjustedSL >= 0) args.result.outcome = 'success'; args.result.outcomeDescription = args.result.formatOutcomeDescription();",
+            "options": {
+              "targeter": false,
+              "defending": false,
+              "hideScript": "",
+              "activateScript": "",
+              "submissionScript": "",
+              "deleteEffect": false
+            },
+            "async": true
+          }
+        ],
+        "zone": {
+          "type": "zone",
+          "traits": {},
+          "skipImmediateOnPlacement": false
+        },
+        "sourceData": {
+          "test": {}
+        },
+        "computed": false
+      },
+      "changes": [],
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "impmal": {
+          "manualEffectKeys": false
+        }
+      },
+      "_key": "!items.effects!malExpTal0000120.malExpTal0000120Effect"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

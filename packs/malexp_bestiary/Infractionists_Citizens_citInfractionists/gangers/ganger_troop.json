@@ -332,10 +332,11 @@
               "key": "loud"
             },
             {
-              "key": "two-handed"
+              "key": "twoHanded"
             },
             {
-              "key": "rapid_fire"
+              "key": "rapidFire",
+              "value": "3"
             }
           ]
         },

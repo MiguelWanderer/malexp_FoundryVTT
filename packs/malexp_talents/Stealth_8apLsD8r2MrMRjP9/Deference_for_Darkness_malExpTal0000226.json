@@ -35,7 +35,114 @@
       "value": 0
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Deference for Darkness",
+      "img": "modules/impmal-core/assets/icons/generic.webp",
+      "_id": "malExpTal0000226Effect",
+      "type": "base",
+      "system": {
+        "transferData": {
+          "type": "document",
+          "originalType": "document",
+          "documentType": "Actor"
+        },
+        "itemTargetData": {
+          "ids": [],
+          "allItems": false
+        },
+        "scriptData": [
+          {
+            "label": "Deference for Darkness: +2 SL to Hide or evade",
+            "trigger": "dialog",
+            "script": "const inDark = args.actor.statuses.has('dark') || args.actor.statuses.has('poorlyLit'); const isHide = args.data?.skill === 'stealth' && (String(args.data.specialisation || '').toLowerCase() === 'hide' || args.skillItem?.name === 'Hide'); const isEvading = args.data?.skill === 'stealth' && (args.context?.opposed || args.actor.getFlag('impmal', 'opposed')); if (inDark && (isHide || isEvading)) args.fields.SL += 2;",
+            "options": {
+              "targeter": false,
+              "defending": false,
+              "hideScript": "",
+              "activateScript": "",
+              "submissionScript": "",
+              "deleteEffect": false
+            },
+            "async": false
+          },
+          {
+            "label": "Deference for Darkness: remain hidden after a successful Hide",
+            "trigger": "rollSkillTest",
+            "script": "const isHide = args.data?.skill === 'stealth' && (String(args.data.specialisation || '').toLowerCase() === 'hide' || args.skillItem?.name === 'Hide'); if (!isHide) return; const inDark = args.actor.statuses.has('dark') || args.actor.statuses.has('poorlyLit'); if (args.result?.outcome === 'success' && inDark) await args.actor.setFlag('malexp', 'deferenceForDarknessHidden', true); else await args.actor.unsetFlag('malexp', 'deferenceForDarknessHidden');",
+            "options": {
+              "targeter": false,
+              "defending": false,
+              "hideScript": "",
+              "activateScript": "",
+              "submissionScript": "",
+              "deleteEffect": false
+            },
+            "async": true
+          },
+          {
+            "label": "Deference for Darkness: +2 SL to attack while hidden",
+            "trigger": "dialog",
+            "script": "const weapon = args.weapon || args.item; const inDark = args.actor.statuses.has('dark') || args.actor.statuses.has('poorlyLit'); if (!inDark || !args.actor.getFlag('malexp', 'deferenceForDarknessHidden') || !(weapon?.system?.isMelee || weapon?.system?.isRanged)) return; args.fields.SL += 2;",
+            "options": {
+              "targeter": false,
+              "defending": false,
+              "hideScript": "",
+              "activateScript": "",
+              "submissionScript": "",
+              "deleteEffect": false
+            },
+            "async": false
+          },
+          {
+            "label": "Deference for Darkness: clear hidden state after attacking",
+            "trigger": "rollWeaponTest",
+            "script": "if (args.actor.getFlag('malexp', 'deferenceForDarknessHidden')) await args.actor.unsetFlag('malexp', 'deferenceForDarknessHidden');",
+            "options": {
+              "targeter": false,
+              "defending": false,
+              "hideScript": "",
+              "activateScript": "",
+              "submissionScript": "",
+              "deleteEffect": false
+            },
+            "async": true
+          }
+        ],
+        "zone": {
+          "type": "zone",
+          "traits": {},
+          "skipImmediateOnPlacement": false
+        },
+        "sourceData": {
+          "test": {}
+        },
+        "computed": false
+      },
+      "changes": [],
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "impmal": {
+          "manualEffectKeys": false
+        }
+      },
+      "_key": "!items.effects!malExpTal0000226.malExpTal0000226Effect"
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,

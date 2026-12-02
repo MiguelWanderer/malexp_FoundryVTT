@@ -329,7 +329,8 @@
         "traits": {
           "list": [
             {
-              "key": "inflict"
+              "key": "inflict",
+              "value": "poisoned"
             }
           ]
         },

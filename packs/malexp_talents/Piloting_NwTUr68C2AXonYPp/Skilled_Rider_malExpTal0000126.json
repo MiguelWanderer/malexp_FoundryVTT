@@ -88,7 +88,7 @@
         },
         "scriptData": [
           {
-            "script": "args.fields.modifier += 10;",
+            "script": "if (!args.actor.getFlag('malexp', 'skilledRiderAgilityTest')) return; args.fields.modifier += 10; await args.actor.unsetFlag('malexp', 'skilledRiderAgilityTest');",
             "label": "Skilled Rider: +10 Agility",
             "trigger": "dialog",
             "options": {
@@ -99,10 +99,10 @@
               "submissionScript": "",
               "deleteEffect": false
             },
-            "async": false
+            "async": true
           },
           {
-            "script": "args.fields.modifier += 10;",
+            "script": "if (!args.actor.getFlag('malexp', 'skilledRiderDodgeTest')) return; args.fields.modifier += 10; await args.actor.unsetFlag('malexp', 'skilledRiderDodgeTest');",
             "label": "Skilled Rider: +10 Reflexes Dodge",
             "trigger": "dialog",
             "options": {
@@ -113,7 +113,7 @@
               "submissionScript": "",
               "deleteEffect": false
             },
-            "async": false
+            "async": true
           }
         ],
         "zone": {

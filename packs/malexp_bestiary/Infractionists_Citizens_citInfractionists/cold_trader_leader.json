@@ -329,10 +329,17 @@
         "traits": {
           "list": [
             {
+              "key": "burst"
+            },
+            {
               "key": "close"
             },
             {
-              "key": "penetrating"
+              "key": "penetrating",
+              "value": "4"
+            },
+            {
+              "key": "reliable"
             }
           ]
         },

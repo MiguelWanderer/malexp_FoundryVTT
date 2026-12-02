@@ -10,7 +10,7 @@
     },
     "requirement": {
       "value": "2 Advances in Melee or 2 Advances in Ranged, Emperor’s Aegis Talent",
-      "script": "return (this.actor.system.skills.melee.advances >= 2 || this.actor.system.skills.ranged.advances >= 2) && this.actor.itemTypes[\"talent\"].find(i => i.name == \"Emperor’s Aegis\")"
+      "script": "return (this.actor.system.skills.melee.advances >= 2 || this.actor.system.skills.ranged.advances >= 2) && this.actor.itemTypes[\"talent\"].some(i => [\"Emperor’s Aegis\", \"Aegis of the Emperor\"].includes(i.name))"
     },
     "test": {
       "difficulty": "challenging",

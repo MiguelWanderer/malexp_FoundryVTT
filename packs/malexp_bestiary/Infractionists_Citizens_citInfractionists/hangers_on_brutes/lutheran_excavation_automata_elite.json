@@ -329,7 +329,8 @@
         "traits": {
           "list": [
             {
-              "key": "penetrating"
+              "key": "penetrating",
+              "value": "4"
             }
           ]
         },

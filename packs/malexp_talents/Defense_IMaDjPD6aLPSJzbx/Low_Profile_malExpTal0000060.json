@@ -35,7 +35,72 @@
       "value": 0
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Low Profile",
+      "img": "modules/impmal-core/assets/icons/generic.webp",
+      "_id": "malExpTal0000060Effect",
+      "_key": "!items.effects!malExpTal0000060.malExpTal0000060Effect",
+      "type": "base",
+      "system": {
+        "transferData": {
+          "type": "document",
+          "originalType": "document",
+          "documentType": "Actor"
+        },
+        "itemTargetData": {
+          "ids": [],
+          "allItems": false
+        },
+        "scriptData": [
+          {
+            "label": "Low Profile: improve cover armour",
+            "trigger": "preTakeDamage",
+            "script": "if (!args.opposed?.attackerTest?.item?.system?.isRanged) return; if (['lightCover', 'mediumCover', 'heavyCover'].some(status => args.actor.statuses.has(status))) args.modifiers.push({value: -2, label: 'Low Profile', armour: true});",
+            "options": {
+              "targeter": false,
+              "defending": false,
+              "hideScript": "",
+              "activateScript": "",
+              "submissionScript": "",
+              "deleteEffect": false
+            },
+            "async": false
+          }
+        ],
+        "zone": {
+          "type": "zone",
+          "traits": {},
+          "skipImmediateOnPlacement": false
+        },
+        "sourceData": {
+          "test": {}
+        },
+        "computed": false
+      },
+      "changes": [],
+      "disabled": false,
+      "duration": {
+        "startTime": null,
+        "seconds": null,
+        "combat": null,
+        "rounds": null,
+        "turns": null,
+        "startRound": null,
+        "startTurn": null
+      },
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "impmal": {
+          "manualEffectKeys": false
+        }
+      }
+    }
+  ],
   "flags": {},
   "_stats": {
     "compendiumSource": null,
